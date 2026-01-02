@@ -1,0 +1,133 @@
+﻿@* @{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --text-main: #ffffff;
+            --text-muted: rgba(255, 255, 255, 0.6);
+            --accent-color: #6366f1;
+            --sidebar-width: 260px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            background-image: radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%);
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid var(--glass-border);
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 12px;
+            margin-bottom: 0.5rem;
+            transition: 0.3s;
+        }
+
+            .nav-link:hover, .nav-link.active {
+                background: var(--glass-bg);
+                color: white;
+                border: 1px solid var(--glass-border);
+            }
+
+            .nav-link.active {
+                background: var(--accent-color);
+                color: white;
+            }
+
+            .nav-link i {
+                margin-right: 12px;
+                width: 20px;
+                text-align: center;
+            }
+
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 25px;
+        }
+
+        .rep-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+    </style>
+</head>
+<body>
+    <nav class="sidebar">
+        <a href="/Home/Privacy" class="logo"><i class="fa-solid fa-shapes"></i> EduGlass</a>
+        <a href="/Home/Privacy" class="nav-link"><i class="fa-solid fa-gauge"></i> <span>Dashboard</span></a>
+        <a href="/Home/Privacy" class="nav-link"><i class="fa-solid fa-users"></i> <span>Students</span></a>
+        <a href="/Home/Courses" class="nav-link"><i class="fa-solid fa-book"></i> <span>Courses</span></a>
+        <a href="/Home/Reports" class="nav-link active"><i class="fa-solid fa-chart-line"></i> <span>Reports</span></a>
+    </nav>
+
+    <div class="main-content">
+        <header style="margin-bottom:2rem">
+            <h1>Academic Reports</h1>
+            <p style="color:var(--text-muted)">Export and Download Center</p>
+        </header>
+
+        <div class="glass-card">
+            <div class="rep-item">
+                <span><i class="fa-regular fa-file-pdf" style="color: #ef4444; margin-right:10px"></i> Attendance_Report_Dec.pdf</span>
+                <button style="padding: 8px 12px;"><i class="fa-solid fa-download"></i></button>
+            </div>
+            <div class="rep-item">
+                <span><i class="fa-regular fa-file-excel" style="color: #10b981; margin-right:10px"></i> Student_Marks_6thSem.xlsx</span>
+                <button style="padding: 8px 12px;"><i class="fa-solid fa-download"></i></button>
+            </div>
+        </div>
+    </div>
+</body>
+</html> *@

@@ -1,0 +1,219 @@
+﻿@{
+    ViewData["Title"] = "Index";
+    // This removes the default layout header/footer if you want a clean login screen
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --primary-accent: #00d2ff;
+            --secondary-accent: #3a7bd5;
+            --text-color: #ffffff;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at center, #1b2735 0%, #090a0f 100%);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 50px 40px;
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+            z-index: 1;
+        }
+
+        h1 {
+            color: var(--text-color);
+            font-weight: 600;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+            box-sizing: border-box;
+        }
+
+            input::placeholder {
+                color: rgba(255, 255, 255, 0.5);
+            }
+
+            input:focus {
+                background: rgba(255, 255, 255, 0.1);
+                border-color: var(--primary-accent);
+                box-shadow: 0 0 10px rgba(0, 210, 255, 0.3);
+            }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-login {
+            background: linear-gradient(45deg, var(--secondary-accent), var(--primary-accent));
+            color: white;
+            text-transform: uppercase;
+        }
+
+            .btn-login:hover {
+                filter: brightness(1.2);
+                transform: translateY(-2px);
+            }
+
+        .btn-toggle {
+            background: transparent;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: underline;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+            .btn-toggle:hover {
+                color: var(--primary-accent);
+            }
+
+        .error-message {
+            color: #ff4b2b;
+            font-size: 0.85rem;
+            margin-top: 15px;
+            height: 20px;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--secondary-accent), var(--primary-accent));
+            z-index: 0;
+            filter: blur(30px);
+            opacity: 0.4;
+        }
+
+        .circle-1 {
+            width: 300px;
+            height: 300px;
+            top: -100px;
+            right: -50px;
+        }
+
+        .circle-2 {
+            width: 200px;
+            height: 200px;
+            bottom: -50px;
+            left: -30px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="circle circle-1"></div>
+    <div class="circle circle-2"></div>
+
+    <div class="glass-card">
+        <h1 id="title">Welcome</h1>
+
+        <form id="authForm">
+            <input type="text" id="username" placeholder="Username" required>
+            <input type="password" id="password" placeholder="Password" required>
+
+            <button type="submit" id="submitBtn" class="btn-login">Login</button>
+            <button type="button" id="toggleBtn" class="btn-toggle">Create New Account</button>
+
+            <div id="errorMsg" class="error-message"></div>
+        </form>
+    </div>
+
+    <script>
+        const authForm = document.getElementById('authForm');
+        const toggleBtn = document.getElementById('toggleBtn');
+        const title = document.getElementById('title');
+        const submitBtn = document.getElementById('submitBtn');
+        const errorMsg = document.getElementById('errorMsg');
+
+        let isSignup = false;
+
+        // Toggles between Login and Sign Up UI
+        toggleBtn.addEventListener('click', () => {
+            isSignup = !isSignup;
+            title.textContent = isSignup ? 'Register' : 'Welcome';
+            submitBtn.textContent = isSignup ? 'Sign Up' : 'Login';
+            toggleBtn.textContent = isSignup ? 'Back to Login' : 'Create New Account';
+            errorMsg.textContent = '';
+        });
+
+        authForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const user = document.getElementById('username').value.trim();
+            const pass = document.getElementById('password').value.trim();
+
+            // Get existing users from local storage
+            const users = JSON.parse(localStorage.getItem('users')) || {};
+
+            if (isSignup) {
+                // REGISTRATION LOGIC
+                if (users[user]) {
+                    errorMsg.textContent = 'User already exists.';
+                } else {
+                    users[user] = pass;
+                    localStorage.setItem('users', JSON.stringify(users));
+                    alert("Registration successful! You can now login.");
+
+                    // Reset UI to Login mode
+                    isSignup = false;
+                    title.textContent = 'Welcome';
+                    submitBtn.textContent = 'Login';
+                    toggleBtn.textContent = 'Create New Account';
+                    authForm.reset();
+                }
+            } else {
+                // LOGIN LOGIC
+                if (users[user] === pass) {
+                    localStorage.setItem('currentUser', user);
+
+                    // Redirect to the Privacy Page
+                    // In ASP.NET MVC, this maps to Home Controller -> Privacy Action
+                    window.location.href = '/Home/Privacy';
+                } else {
+                    errorMsg.textContent = 'Invalid username or password.';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
